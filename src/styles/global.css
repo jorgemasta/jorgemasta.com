@@ -259,6 +259,7 @@
 
   /* A hairline edge that reads on dark and white screenshots alike. */
   .card-img,
+  .motion-video,
   .prose :where(img) {
     outline: 1px solid color-mix(in srgb, var(--color-chocolate) 14%, transparent);
     outline-offset: -1px;
@@ -276,6 +277,30 @@
 
   .group:focus-visible .card-img {
     outline-color: color-mix(in srgb, var(--color-chocolate) 28%, transparent);
+  }
+
+  /*
+   * A looping data video plays only where motion is welcome. With reduced
+   * motion its poster, a still of the finished chart, stands in.
+   */
+  .motion-video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .motion-poster {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-video {
+      display: none;
+    }
+
+    .motion-poster {
+      display: block;
+    }
   }
 
   /* Long compound words in text wrap instead of pushing the page wider than a phone. */

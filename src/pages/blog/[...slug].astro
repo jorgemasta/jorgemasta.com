@@ -23,7 +23,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={`${post.data.title} | Jorge Masta`} description={post.data.excerpt}>
+<BaseLayout title={`${post.data.title} | Jorge Masta`} description={post.data.excerpt} image={post.data.mainImage?.src}>
   <article class="mx-auto max-w-2xl px-4 pt-16 sm:px-6 sm:pt-24">
     <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
       <time datetime={post.data.publishedAt.toISOString()}>
@@ -37,7 +37,24 @@ const { Content } = await render(post);
       {post.data.title}
     </h1>
     {
-      post.data.mainImage && (
+      post.data.mainImage && post.data.mainVideo && (
+        <div class="mt-10">
+          <video
+            class="motion-video rounded-md"
+            src={post.data.mainVideo}
+            poster={post.data.mainImage.src}
+            aria-label={post.data.mainImage.alt}
+            autoplay
+            muted
+            loop
+            playsinline
+          />
+          <img src={post.data.mainImage.src} alt={post.data.mainImage.alt} class="motion-poster card-img w-full rounded-md" />
+        </div>
+      )
+    }
+    {
+      post.data.mainImage && !post.data.mainVideo && (
         <img
           src={post.data.mainImage.src}
           alt={post.data.mainImage.alt}

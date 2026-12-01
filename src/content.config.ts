@@ -22,6 +22,11 @@ const blog = defineCollection({
     excerpt,
     mainImage,
     /**
+     * A looping, silent video shown in place of the main image on the entry's
+     * page. The main image is its poster and what lists and link previews show.
+     */
+    mainVideo: z.string().optional(),
+    /**
      * A note is short, first-hand writing about something built, tested or
      * observed; an article is long-form and stands on its own.
      */
@@ -30,6 +35,9 @@ const blog = defineCollection({
     episode: z.url().optional(),
     /** Replaces the CMS publish toggle: drafts are excluded from the build. */
     draft: z.boolean().default(false),
+  }).refine((p) => !p.mainVideo || p.mainImage, {
+    message: "A main video needs a main image to use as its poster",
+    path: ["mainImage"],
   }),
 });
 

@@ -12,7 +12,8 @@
     "deploy": "astro build && wrangler deploy",
     "astro": "astro",
     "test": "vitest run",
-    "check": "astro check"
+    "check": "astro check",
+    "video:juniors": "remotion render src/video/juniors/index.tsx Ladder public/videos/blog/juniors-ladder.mp4 --crf=26 && remotion still src/video/juniors/index.tsx Ladder public/images/blog/juniors-ladder.jpg --frame=200 --image-format=jpeg && remotion render src/video/juniors/index.tsx Drive public/videos/blog/juniors-drive.mp4 --crf=26 && remotion still src/video/juniors/index.tsx Drive public/images/blog/juniors-drive.jpg --frame=270 --image-format=jpeg"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.2",
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@remotion/cli": "4.0.529",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "@types/markdown-it": "^14.2.0",
