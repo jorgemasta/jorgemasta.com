@@ -31,7 +31,7 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "remotion": "4.0.529",
-    "sanitize-html": "^2.18.1"
+    "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
